@@ -1,0 +1,11 @@
+strategy,ExtremeFear,Fear,Neutral,Greed,ExtremeGreed
+BCDExitTune,78,69,38,28,11
+CrossAssetBTCSignal,6,12,19,34,8
+DailyCCI,1,1,3,3,4
+DonchianModern,3,18,18,47,14
+EMABounce,3,7,6,24,2
+EhlersInstantTrend,4,12,15,57,24
+ExitMicroTune,78,70,40,27,11
+FundingMomentumLong,6,20,19,22,0
+PanicSweepOpt,28,22,15,11,0
+VolumeWeightedTSMOM,3,8,13,31,13

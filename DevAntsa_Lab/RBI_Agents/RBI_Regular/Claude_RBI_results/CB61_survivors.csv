@@ -1,0 +1,2 @@
+strategy,dow,session,fng_bucket,n,total_pnl,avg_pnl,wr,rule1_pass,rule1_concentration_pct,rule1_overlap_days,rule1_total_worst_days,rule2_pass,rule2_yrs_positive,rule2_yrs_total,rule2_max_year_share,rule3_pass,rule3_n_scaled_trades,rule3_sharpe_lift,rule3_return_lift_%,rule3_dd_lift_pp
+BCDExitTune,Thu,NY,Fear,8,18516.0,2314.0,87.5,True,0.0,0,91,True,5,5,42.5,True,8,0.0071,0.321,0.0

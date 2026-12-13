@@ -1,0 +1,6 @@
+check,pass_rate_pct,n_pass,n_fail
+C1: Entry time on 4h boundary,100.0,1008,0
+C2: Prior bar (T-4h) exists in OHLCV,100.0,1008,0
+C2b: Bar at T exists (informational),100.0,1008,0
+C3: Entry price matches T-4h close,100.0,1008,0
+C4: Hold duration matches bars_held,98.81,996,12

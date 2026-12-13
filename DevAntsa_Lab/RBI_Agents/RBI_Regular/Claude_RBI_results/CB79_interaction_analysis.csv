@@ -1,0 +1,4 @@
+metric,cb57_delta,cb69_delta,predicted_additive,actual_stacked,retention_pct
+sharpe,-0.0202,0.6008,0.5805,0.6148,105.9
+return_pct,12.99,259.56,272.55,286.68,105.2
+max_dd_pct,0.232,0.369,0.601,0.669,111.4

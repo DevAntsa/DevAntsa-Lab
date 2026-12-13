@@ -1,0 +1,5 @@
+treatment,sharpe,return_pct,max_dd_pct,worst_day_pct,worst_week_pct,max_consec_losing_days,n_trades,win_rate,profit_factor,final_equity,cb57_fires,sharpe_lift,return_lift_pp,dd_lift_pp,pareto_pass
+T0_baseline,2.232,808.2,-12.56,-5.03,-6.6,7,1030,55.1,1.76,1816471.0,0,0.0,0.0,0.0,True
+T1_cb57_only,2.271,935.9,-13.07,-5.03,-6.6,7,1030,55.1,1.8,2071863.0,160,0.039,127.7,-0.51,True
+T2_cb69_only,1.916,320.3,-10.04,-4.85,-4.94,7,1030,55.1,1.77,840685.0,0,-0.316,-487.9,2.52,False
+T3_stacked,1.909,338.8,-10.34,-4.75,-4.87,7,1030,55.1,1.79,877644.0,160,-0.323,-469.4,2.22,False

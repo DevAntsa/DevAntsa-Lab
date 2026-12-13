@@ -1,0 +1,175 @@
+==============================================================================================================
+BULL STRESS TEST: 11 Bear (SHORT) Strategies from DevAntsa_Best_Bear
+Testing against Q1 2024 bull market
+SOL: $101 -> $196 (+95%)  |  BTC: $42k -> $70k (+60%)  |  ETH: $2.3k -> $3.5k (+54%)
+==============================================================================================================
+
+__________________________________________________________________________________________
+  T01_MomentumSurge  (MomentumSurge)
+  Bear return: +312%  |  Multi-asset: 9/15 positive  |  Bull data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 540 bars | 2024-01-01 to 2024-03-30
+    Price: $103.07 -> $194.20 (88.4%)
+Backtest.run:   0%|          | 0/520 [00:00<?, ?bar/s]                                                          Return:   -3.70%
+    Max DD:   -3.93%
+    Trades:   5
+    Win Rate: 0.0%
+    VERDICT:  PASS - MODERATE LOSS (acceptable)
+
+__________________________________________________________________________________________
+  T03_VolumetricPlunge  (VolumetricPlungeStrategy)
+  Bear return: +163%  |  Multi-asset: 5/15 positive  |  Bull data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 540 bars | 2024-01-01 to 2024-03-30
+    Price: $103.07 -> $194.20 (88.4%)
+Backtest.run:   0%|          | 0/518 [00:00<?, ?bar/s]                                                          Return:   -3.70%
+    Max DD:   -3.93%
+    Trades:   5
+    Win Rate: 0.0%
+    VERDICT:  PASS - MODERATE LOSS (acceptable)
+
+__________________________________________________________________________________________
+  T04_VolumetricPlunge_ETH  (VolumetricPlungeStrategy)
+  Bear return: +103%  |  Multi-asset: 7/15 positive  |  Bull data: ETH-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 540 bars | 2024-01-01 to 2024-03-30
+    Price: $2273.81 -> $3505.64 (54.2%)
+Backtest.run:   0%|          | 0/518 [00:00<?, ?bar/s]                                                          Return:   +1.62%
+    Max DD:   -1.40%
+    Trades:   2
+    Win Rate: 100.0%
+    VERDICT:  PASS - PROFITABLE IN BULL (suspicious but OK if few trades)
+
+__________________________________________________________________________________________
+  T05_MomentumCapitulation  (MomentumCapitulation)
+  Bear return: +55.9%  |  Multi-asset: 8/15 positive  |  Bull data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 540 bars | 2024-01-01 to 2024-03-30
+    Price: $103.07 -> $194.20 (88.4%)
+Backtest.run:   0%|          | 0/520 [00:00<?, ?bar/s]                                                          Return:   -4.01%
+    Max DD:   -4.16%
+    Trades:   6
+    Win Rate: 0.0%
+    VERDICT:  PASS - MODERATE LOSS (acceptable)
+
+__________________________________________________________________________________________
+  T06_VolumePlunge_ETH  (VolumePlunge)
+  Bear return: +100%  |  Multi-asset: 8/15 positive  |  Bull data: ETH-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 540 bars | 2024-01-01 to 2024-03-30
+    Price: $2273.81 -> $3505.64 (54.2%)
+Backtest.run:   0%|          | 0/518 [00:00<?, ?bar/s]                                                          Return:   +1.60%
+    Max DD:   -1.49%
+    Trades:   2
+    Win Rate: 100.0%
+    VERDICT:  PASS - PROFITABLE IN BULL (suspicious but OK if few trades)
+
+__________________________________________________________________________________________
+  T07_PlungeRsiHybrid  (PlungeRsiHybrid)
+  Bear return: +84%  |  Multi-asset: 10/15 positive  |  Bull data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 540 bars | 2024-01-01 to 2024-03-30
+    Price: $103.07 -> $194.20 (88.4%)
+Backtest.run:   0%|          | 0/526 [00:00<?, ?bar/s]                                                          Return:   -3.20%
+    Max DD:   -3.64%
+    Trades:   4
+    Win Rate: 0.0%
+    VERDICT:  PASS - MODERATE LOSS (acceptable)
+
+__________________________________________________________________________________________
+  T08_VelocityBreakdown  (VelocityBreakdown)
+  Bear return: +82%  |  Multi-asset: 7/15 positive  |  Bull data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 540 bars | 2024-01-01 to 2024-03-30
+    Price: $103.07 -> $194.20 (88.4%)
+Backtest.run:   0%|          | 0/519 [00:00<?, ?bar/s]                                                          Return:   -3.73%
+    Max DD:   -3.88%
+    Trades:   6
+    Win Rate: 0.0%
+    VERDICT:  PASS - MODERATE LOSS (acceptable)
+
+__________________________________________________________________________________________
+  T10_ImpulsiveBreakdown  (ImpulsiveBreakdown)
+  Bear return: +105% (4h)  |  Multi-asset: 10/15 positive  |  Bull data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 540 bars | 2024-01-01 to 2024-03-30
+    Price: $103.07 -> $194.20 (88.4%)
+Backtest.run:   0%|          | 0/513 [00:00<?, ?bar/s]                                                          Return:   -3.36%
+    Max DD:   -3.51%
+    Trades:   5
+    Win Rate: 0.0%
+    VERDICT:  PASS - MODERATE LOSS (acceptable)
+
+__________________________________________________________________________________________
+  T12_VelocityPlunge  (VelocityPlunge)
+  Bear return: +145%  |  Multi-asset: 7/15 positive  |  Bull data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 540 bars | 2024-01-01 to 2024-03-30
+    Price: $103.07 -> $194.20 (88.4%)
+Backtest.run:   0%|          | 0/518 [00:00<?, ?bar/s]                                                          Return:   -4.08%
+    Max DD:   -4.21%
+    Trades:   6
+    Win Rate: 0.0%
+    VERDICT:  PASS - MODERATE LOSS (acceptable)
+
+__________________________________________________________________________________________
+  T13_ResonantBreakdown  (ResonantBreakdown)
+  Bear return: +135%  |  Multi-asset: 8/15 positive  |  Bull data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 540 bars | 2024-01-01 to 2024-03-30
+    Price: $103.07 -> $194.20 (88.4%)
+Backtest.run:   0%|          | 0/519 [00:00<?, ?bar/s]                                                          Return:   -3.34%
+    Max DD:   -3.50%
+    Trades:   5
+    Win Rate: 0.0%
+    VERDICT:  PASS - MODERATE LOSS (acceptable)
+
+__________________________________________________________________________________________
+  T15_TemporalSurge  (TemporalSurge)
+  Bear return: +95%  |  Multi-asset: 7/15 positive  |  Bull data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 540 bars | 2024-01-01 to 2024-03-30
+    Price: $103.07 -> $194.20 (88.4%)
+Backtest.run:   0%|          | 0/516 [00:00<?, ?bar/s]                                                          Return:   -3.06%
+    Max DD:   -3.21%
+    Trades:   5
+    Win Rate: 0.0%
+    VERDICT:  PASS - MODERATE LOSS (acceptable)
+
+
+==================================================================================================================================
+BULL STRESS TEST SUMMARY — Bear (SHORT) Strategies
+==================================================================================================================================
+Strategy                       Bear Ret     Multi          Bull Ret     Bull DD    Trades   Win%     Pass?  Verdict
+----------------------------------------------------------------------------------------------------------------------------------
+T01_MomentumSurge              +312%        9/15 positive  -3.70%       -3.93%     5        0.0%     PASS   MODERATE LOSS (acceptable)
+T03_VolumetricPlunge           +163%        5/15 positive  -3.70%       -3.93%     5        0.0%     PASS   MODERATE LOSS (acceptable)
+T04_VolumetricPlunge_ETH       +103%        7/15 positive  +1.62%       -1.40%     2        100.0%   PASS   PROFITABLE IN BULL (suspicious but OK if few trades)
+T05_MomentumCapitulation       +55.9%       8/15 positive  -4.01%       -4.16%     6        0.0%     PASS   MODERATE LOSS (acceptable)
+T06_VolumePlunge_ETH           +100%        8/15 positive  +1.60%       -1.49%     2        100.0%   PASS   PROFITABLE IN BULL (suspicious but OK if few trades)
+T07_PlungeRsiHybrid            +84%         10/15 positive -3.20%       -3.64%     4        0.0%     PASS   MODERATE LOSS (acceptable)
+T08_VelocityBreakdown          +82%         7/15 positive  -3.73%       -3.88%     6        0.0%     PASS   MODERATE LOSS (acceptable)
+T10_ImpulsiveBreakdown         +105% (4h)   10/15 positive -3.36%       -3.51%     5        0.0%     PASS   MODERATE LOSS (acceptable)
+T12_VelocityPlunge             +145%        7/15 positive  -4.08%       -4.21%     6        0.0%     PASS   MODERATE LOSS (acceptable)
+T13_ResonantBreakdown          +135%        8/15 positive  -3.34%       -3.50%     5        0.0%     PASS   MODERATE LOSS (acceptable)
+T15_TemporalSurge              +95%         7/15 positive  -3.06%       -3.21%     5        0.0%     PASS   MODERATE LOSS (acceptable)
+
+  PASSED: 11/11
+    [OK] T01_MomentumSurge -- Bull: -3.70%, 5 trades -- Bear: +312%, 9/15 positive
+    [OK] T03_VolumetricPlunge -- Bull: -3.70%, 5 trades -- Bear: +163%, 5/15 positive
+    [OK] T04_VolumetricPlunge_ETH -- Bull: +1.62%, 2 trades -- Bear: +103%, 7/15 positive
+    [OK] T05_MomentumCapitulation -- Bull: -4.01%, 6 trades -- Bear: +55.9%, 8/15 positive
+    [OK] T06_VolumePlunge_ETH -- Bull: +1.60%, 2 trades -- Bear: +100%, 8/15 positive
+    [OK] T07_PlungeRsiHybrid -- Bull: -3.20%, 4 trades -- Bear: +84%, 10/15 positive
+    [OK] T08_VelocityBreakdown -- Bull: -3.73%, 6 trades -- Bear: +82%, 7/15 positive
+    [OK] T10_ImpulsiveBreakdown -- Bull: -3.36%, 5 trades -- Bear: +105% (4h), 10/15 positive
+    [OK] T12_VelocityPlunge -- Bull: -4.08%, 6 trades -- Bear: +145%, 7/15 positive
+    [OK] T13_ResonantBreakdown -- Bull: -3.34%, 5 trades -- Bear: +135%, 8/15 positive
+    [OK] T15_TemporalSurge -- Bull: -3.06%, 5 trades -- Bear: +95%, 7/15 positive
+
+
+  PREVIOUSLY TESTED (for reference):
+    ConfluentMomentum (T09): Bull +1.14% (2 trades) — REGIME-PROOF
+    SurgeBreakdown (T02):    Bull -5.33% (21 trades) — BORDERLINE
+
+==================================================================================================================================

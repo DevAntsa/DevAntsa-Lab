@@ -1,0 +1,2 @@
+verdict,best_threshold_pct,overlays_applied,total_net_$,return_lift_pct,sharpe_lift,dd_lift_pp,rule2_pass,rule3_pass
+SHELF,0.025,85,8068.0,0.461,0.0089,0.0,False,True

@@ -1,0 +1,4 @@
+treatment,n_in_cell,r1_conc_pct,r1_pass,r2_yrs_pos,r2_max_share_pct,r2_pass,r3_sharpe_lift,r3_return_lift_pct,r3_dd_lift_pp,r3_pass,all_3_pass
+BOOST_bear_1.3x,132,9.9,True,6,33.0,True,-0.0027,3.539,10.681,False,False
+CUT_bull_0.7x,84,8.8,True,1,75.3,False,-0.0113,-1.473,0.0,False,False
+BOOST_bear_1.5x,132,9.9,True,6,33.0,True,-0.0144,5.899,18.642,False,False

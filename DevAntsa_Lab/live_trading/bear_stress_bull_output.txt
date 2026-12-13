@@ -1,0 +1,187 @@
+========================================================================================================================
+BEAR STRESS TEST: 9 Untested Bull (LONG) Strategies
+Testing against 2022 crypto bear market
+SOL: $170 -> $9.82 (-94%)  |  BTC: $48k -> $16k (-65%)  |  ETH: $3.8k -> $1.1k (-68%)
+========================================================================================================================
+
+__________________________________________________________________________________________
+  SurgeMomentum  (SurgeMomentum)
+  Bull return: +225%  |  Sizing: bare self.buy() = 100% equity  |  Bear data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 2184 bars | 2022-01-01 to 2022-12-30
+    Price: $172.94 -> $9.90 (-94.3%)
+Backtest.run:   0%|          | 0/2134 [00:00<?, ?bar/s]                                                           Return:   -79.95%
+    Max DD:   -83.06%
+    Trades:   74
+    Win Rate: 41.9%
+    VERDICT:  FAIL - BLOWUP (unacceptable)
+
+__________________________________________________________________________________________
+  ResilientDipReclaim  (ResilientDipReclaim)
+  Bull return: +528%  |  Sizing: bare self.buy() = 100% equity  |  Bear data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 2184 bars | 2022-01-01 to 2022-12-30
+    Price: $172.94 -> $9.90 (-94.3%)
+Backtest.run:   0%|          | 0/2170 [00:00<?, ?bar/s]                                                           Return:   -87.19%
+    Max DD:   -88.63%
+    Trades:   51
+    Win Rate: 35.3%
+    VERDICT:  FAIL - BLOWUP (unacceptable)
+
+__________________________________________________________________________________________
+  SequentialHighMomentum  (SequentialHighMomentum)
+  Bull return: +450%  |  Sizing: bare self.buy() = 100% equity  |  Bear data: SOL-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 2184 bars | 2022-01-01 to 2022-12-30
+    Price: $172.94 -> $9.90 (-94.3%)
+Backtest.run:   0%|          | 0/2170 [00:00<?, ?bar/s]                                                           Return:   -88.49%
+    Max DD:   -89.80%
+    Trades:   48
+    Win Rate: 31.2%
+    VERDICT:  FAIL - BLOWUP (unacceptable)
+
+__________________________________________________________________________________________
+  ExponentialMomentumTrail  (ExponentialMomentumTrail)
+  Bull return: Sharpe 1.53  |  Sizing: bare self.buy() = 100% equity  |  Bear data: BTC-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 2184 bars | 2022-01-01 to 2022-12-30
+    Price: $46813.20 -> $16607.48 (-64.5%)
+Backtest.run:   0%|          | 0/2170 [00:00<?, ?bar/s]                                                           Return:   -64.81%
+    Max DD:   -65.27%
+    Trades:   80
+    Win Rate: 26.2%
+    VERDICT:  FAIL - BLOWUP (unacceptable)
+
+__________________________________________________________________________________________
+  TrendEmaRebound  (TrendEmaRebound)
+  Bull return: +208%  |  Sizing: likely bare self.buy() = 100% equity  |  Bear data: BTC-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 2184 bars | 2022-01-01 to 2022-12-30
+    Price: $46813.20 -> $16607.48 (-64.5%)
+Backtest.run:   0%|          | 0/2170 [00:00<?, ?bar/s]                                                           Return:   -45.45%
+    Max DD:   -45.45%
+    Trades:   40
+    Win Rate: 22.5%
+    VERDICT:  FAIL - BLOWUP (unacceptable)
+
+__________________________________________________________________________________________
+  EscalatingMomentum  (EscalatingMomentum)
+  Bull return: +346%  |  Sizing: bare self.buy() = 100% equity  |  Bear data: BTC-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 2184 bars | 2022-01-01 to 2022-12-30
+    Price: $46813.20 -> $16607.48 (-64.5%)
+Backtest.run:   0%|          | 0/2164 [00:00<?, ?bar/s]                                                           Return:   -75.95%
+    Max DD:   -76.25%
+    Trades:   219
+    Win Rate: 20.5%
+    VERDICT:  FAIL - BLOWUP (unacceptable)
+
+__________________________________________________________________________________________
+  VolSpikeEma  (VolSpikeEma)
+  Bull return: +198%  |  Sizing: 0.65% risk (proper)  |  Bear data: BTC-USD-4h.csv
+__________________________________________________________________________________________
+    Data: 2184 bars | 2022-01-01 to 2022-12-30
+    Price: $46813.20 -> $16607.48 (-64.5%)
+Backtest.run:   0%|          | 0/2170 [00:00<?, ?bar/s]                                                           Return:   -57.60%
+    Max DD:   -59.04%
+    Trades:   65
+    Win Rate: 27.7%
+    VERDICT:  FAIL - BLOWUP (unacceptable)
+
+__________________________________________________________________________________________
+  HullReentry  (HullReentry)
+  Bull return: +19.2%  |  Sizing: 0.5% risk (proper)  |  Bear data: BTC-USD-1h.csv
+__________________________________________________________________________________________
+    Data: 8737 bars | 2021-12-31 to 2022-12-30
+    Price: $46303.99 -> $16583.27 (-64.2%)
+Backtest.run:   0%|          | 0/8710 [00:00<?, ?bar/s]                                                       HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+HullReentry: Entry signal detected
+    Return:   -4.96%
+    Max DD:   -5.87%
+    Trades:   18
+    Win Rate: 5.6%
+    VERDICT:  PASS - MODERATE LOSS (acceptable if proper sizing)
+
+__________________________________________________________________________________________
+  DualROCAlignment  (T11_DualROCAlignment)
+  Bull return: +38%, Sharpe 1.01  |  Sizing: 0.5% risk (proper)  |  Bear data: BTC-USD-1h.csv
+__________________________________________________________________________________________
+    Data: 8737 bars | 2021-12-31 to 2022-12-30
+    Price: $46303.99 -> $16583.27 (-64.2%)
+Backtest.run:   0%|          | 0/8497 [00:00<?, ?bar/s]                                                       Devantsa: ENTRY unit 1 at 43920.97
+Devantsa: EXIT reversal (1 units) at 43560.29
+Devantsa: ENTRY unit 1 at 41217.73
+Devantsa: EXIT reversal (1 units) at 41841.64
+Devantsa: ENTRY unit 1 at 42989.52
+Devantsa: EXIT trail (1 units) at 42247.99, held 2 bars
+Devantsa: ENTRY unit 1 at 46115.80
+Devantsa: EXIT reversal (1 units) at 46904.73
+Devantsa: ENTRY unit 1 at 30140.78
+Devantsa: EXIT trail (1 units) at 29897.52, held 2 bars
+Devantsa: ENTRY unit 1 at 30702.52
+Devantsa: EXIT reversal (1 units) at 30537.25
+Devantsa: ENTRY unit 1 at 21466.78
+Devantsa: EXIT trail (1 units) at 21192.04, held 3 bars
+Devantsa: ENTRY unit 1 at 19592.96
+Devantsa: EXIT trail (1 units) at 19412.47, held 3 bars
+Devantsa: ENTRY unit 1 at 19748.48
+Devantsa: ENTRY unit 2 at 20118.55
+Devantsa: EXIT trail (2 units) at 20118.55, held 2 bars
+    Return:   -5.41%
+    Max DD:   -6.92%
+    Trades:   9
+    Win Rate: 33.3%
+    VERDICT:  PASS - MODERATE LOSS (acceptable if proper sizing)
+
+
+============================================================================================================================================
+BEAR STRESS TEST SUMMARY - Bull (LONG) Strategies
+============================================================================================================================================
+Strategy                     Bull Ret       Sizing                         Bear Ret     Bear DD    Trades   Win%     Pass?  Verdict
+--------------------------------------------------------------------------------------------------------------------------------------------
+SurgeMomentum                +225%          bare self.buy() = 100% equit   -79.95%      -83.06%    74       41.9%    FAIL   BLOWUP (unacceptable)
+ResilientDipReclaim          +528%          bare self.buy() = 100% equit   -87.19%      -88.63%    51       35.3%    FAIL   BLOWUP (unacceptable)
+SequentialHighMomentum       +450%          bare self.buy() = 100% equit   -88.49%      -89.80%    48       31.2%    FAIL   BLOWUP (unacceptable)
+ExponentialMomentumTrail     Sharpe 1.53    bare self.buy() = 100% equit   -64.81%      -65.27%    80       26.2%    FAIL   BLOWUP (unacceptable)
+TrendEmaRebound              +208%          likely bare self.buy() = 100   -45.45%      -45.45%    40       22.5%    FAIL   BLOWUP (unacceptable)
+EscalatingMomentum           +346%          bare self.buy() = 100% equit   -75.95%      -76.25%    219      20.5%    FAIL   BLOWUP (unacceptable)
+VolSpikeEma                  +198%          0.65% risk (proper)            -57.60%      -59.04%    65       27.7%    FAIL   BLOWUP (unacceptable)
+HullReentry                  +19.2%         0.5% risk (proper)             -4.96%       -5.87%     18       5.6%     PASS   MODERATE LOSS (acceptable if proper sizing)
+DualROCAlignment             +38%, Sharpe 1.01 0.5% risk (proper)             -5.41%       -6.92%     9        33.3%    PASS   MODERATE LOSS (acceptable if proper sizing)
+
+  PASSED: 2/9
+    [OK] HullReentry -- Bear: -4.96%, 18 trades -- Sizing: 0.5% risk (proper)
+    [OK] DualROCAlignment -- Bear: -5.41%, 9 trades -- Sizing: 0.5% risk (proper)
+
+  FAILED: 7/9
+    [XX] SurgeMomentum -- Bear: -79.95% -- BLOWUP (unacceptable)
+    [XX] ResilientDipReclaim -- Bear: -87.19% -- BLOWUP (unacceptable)
+    [XX] SequentialHighMomentum -- Bear: -88.49% -- BLOWUP (unacceptable)
+    [XX] ExponentialMomentumTrail -- Bear: -64.81% -- BLOWUP (unacceptable)
+    [XX] TrendEmaRebound -- Bear: -45.45% -- BLOWUP (unacceptable)
+    [XX] EscalatingMomentum -- Bear: -75.95% -- BLOWUP (unacceptable)
+    [XX] VolSpikeEma -- Bear: -57.60% -- BLOWUP (unacceptable)
+
+
+  PREVIOUSLY TESTED (for reference):
+    VolSpikeBreakout:       Bear -2.36%  (6 trades)  -- PASS (0.5% risk)
+    CascadeHighMomentum:    Bear -38.66% (9 trades)  -- FAIL (100% equity)
+    ElasticReclaim:         Bear -14.72% (5 trades)  -- FAIL (100% equity)
+
+============================================================================================================================================

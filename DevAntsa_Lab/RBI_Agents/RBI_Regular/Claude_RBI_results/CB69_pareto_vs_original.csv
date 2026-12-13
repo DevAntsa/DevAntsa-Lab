@@ -1,0 +1,5 @@
+config,sharpe_lift,return_lift_pp,dd_lift_pp,pareto_pass
+volwt_str0.25,-0.1267,49.99,0.125,False
+volwt_str0.5,0.1975,138.77,0.227,True
+volwt_str0.75,0.4171,200.41,0.312,True
+volwt_str1.0,0.633,263.46,0.383,True

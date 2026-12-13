@@ -1,0 +1,9 @@
+batch,expected_R2,rationale,R2_original_pass,R2_original_yrs_positive,R2_original_max_share_pct,R2_candidateA_pass,R2_candidateA_improvement_yrs,R2_candidateB_pass,R2_candidateB_yrs_positive,R2_candidateB_max_norm_share_pct,R3_sharpe_lift,R3_return_lift_$,R3_pareto_pass
+CB57_thu_ny_1.3x,PASS,Known-good cell scaler; gauntlet-verified,True,6,36.3,True,6,True,6,4.6,0.083,108676.0,False
+CB58_mon_asia_0.5x,FAIL,Calendar artifact (2025-only); MUST kill at Rule 2,False,2,111.9,False,2,False,2,4.3,0.2677,102568.0,True
+CB59_BCDExit_Greed_0.7x,PASS,"Per-strategy FNG, year-stable",False,3,80.3,False,3,False,3,0.4,0.0149,4282.0,True
+CB59_CrossAssetBTC_ExtremeGreed_0.7x,PASS,"Per-strategy FNG, year-stable",False,3,61.8,False,3,False,3,0.2,0.005,3356.0,True
+CB59_Donchian_ExtremeGreed_0.5x,PASS,"Per-strategy FNG, year-stable",False,3,87.4,False,3,False,3,0.8,0.0304,13747.0,True
+CB61_BCDExit_ThuNY_Fear_1.3x,PASS,"Triple-cell, year-stable; redundant with CB60",True,5,42.5,True,5,True,5,0.4,0.0071,5555.0,True
+CB63_ExitMicroTune_2.0x,,Cell-size principle violation (100% of strategy); MUST fail Rule 3,True,6,45.3,True,6,True,6,13.0,-0.0689,291593.0,False
+CB64a_VIX_riskon_1.2x,,Cell-size principle (55.7% of trades); MUST fail Rule 1,True,5,40.3,True,5,True,5,6.2,-0.0747,180161.0,False

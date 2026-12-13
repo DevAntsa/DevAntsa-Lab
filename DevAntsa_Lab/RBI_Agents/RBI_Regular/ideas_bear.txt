@@ -1,0 +1,146 @@
+-- ARCHETYPE_ENGINE_START --
+When generating strategies, rotate across these archetype classes.
+Never generate more than 2 consecutive ideas from the same archetype.
+Prioritize diversity and uncorrelated logic between ideas.
+
+1. ROC Acceleration + Structural Break (AccelBreakdown avgS=1.011)
+2. RSI Fade + Structural Break (StructuralFade S=1.46)
+3. EMA Rejection + ADX Directional (EMARejectionADX S=1.21)
+4. DUAL-ARCHETYPE FUSION: Combine 2 archetypes with OR logic
+5. OBV Collapse (SOL +22.6% in B10, needs tighter risk)
+6. MFI Distribution (SWEPT: ETH +40.4% S=1.12, SOL +19.0%)
+7. Vortex Indicator Bearish (cross-pollinated from bull S=1.14)
+8. Donchian Channel Breakdown (proven in bull at S=1.14)
+9. True Strength Index (double-smoothed momentum)
+10. Supertrend Bearish (ATR-based trailing indicator)
+11. Connors RSI (3-component momentum composite)
+12. Parabolic SAR (trend-following stop-and-reverse)
+13. DI Spread (directional spread DI- minus DI+)
+14. Know Sure Thing (multi-timeframe ROC composite)
+15. Detrended Price Oscillator (cycle detection)
+16. Chande Momentum Oscillator (up vs down momentum ratio)
+17. Standard Deviation Channel (price distance from regression line)
+18. Mass Index (range expansion reversal detection)
+-- ARCHETYPE_ENGINE_END --
+
+-- STRATEGY_GUIDELINES_START --
+BATCH 14 BEAR - SOL + BTC ASSET-TARGETED (with [TARGET: XXX] asset routing)
+The agent now routes initial backtest data to the TARGET asset. Ideas tagged [TARGET: SOL]
+run their initial backtest and optimization on SOL-USD-4h.csv. [TARGET: BTC] runs on BTC-USD-4h.csv.
+This eliminates the ETH bias from B13 where all 9 strategies peaked on ETH.
+
+TARGET: BIG RETURNS. Sharpe is sweepable to > 1.0 later via manual sweep optimization.
+13 BATCHES + 5 SWEEPS + MONTE CARLO + TIMING ANALYSIS. 6400+ backtests.
+Bear portfolio NOT crash-dependent (50/50 PnL split). Strategies grind in pullbacks and ranges.
+
+PORTFOLIO WEAK LINKS (what we're replacing):
+- DualPlunge SOL-4h: S=0.67, +7.6%. WEAKEST Sharpe.
+- ExpansionBreakdown BTC-4h: S=0.79, +15.4%. Second weakest.
+
+B13 LESSON: All 9 completed strategies peaked on ETH despite targeting SOL/BTC.
+ROOT CAUSE: Hardcoded BTC initial data + ETH-heavy proven winners + ETH-derived defaults.
+FIX: [TARGET: XXX] tag routes initial backtest data to correct asset.
+
+B13 HEALTH CHECK FAILURES (9/18 failed): "Has MAX_UNITS but no self.units counter"
+FIX: Every strategy MUST include in __init__: self.units = 0
+     On entry: self.units += 1. On exit: self.units = 0.
+     This is MANDATORY. Without it the health check rejects the code.
+
+CRITICAL RULES:
+1. MAX 3-4 ENTRY CONDITIONS (not counting SMA200 gate). Fewer = more trades = more return.
+2. TARGET 60-120+ trades over 5yr. More trades = higher total return.
+3. Risk 1.5% per unit. Commission 0.001.
+4. SOL: trail 2.0-2.5x ATR (wider). BTC: trail 2.0x ATR.
+5. Stop 1.5-2.0x ATR. SOL can use 2.0x. BTC uses 2.0x.
+6. Every idea MUST use a NOVEL primary signal not in existing portfolio or B12/B13.
+7. MAX_UNITS=1. MUST include self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+8. Break-even at 1R. Max hold 150 bars.
+9. Reversal exit: close >= SMA200.
+10. DYNAMIC ATR TRAIL: trail_mult * self.atr[-1] (current ATR, not fixed).
+
+EXISTING SIGNALS TO AVOID (DO NOT REPLICATE):
+- RSI fade below 50, EMA50 rejection + ADX, 3 red candles + volume, ROC acceleration,
+  lower high pattern, ATR expansion >1.3x, ROC plunge <-3%, moderate ROC -4.5 to -1.0%,
+  MFI <26, expanding bodies, OBV at N-bar low, Keltner breakdown, Force Index,
+  consecutive lower closes, bearish outside bar, close-range ratio, volume flow ratio,
+  Heikin Ashi, EMA distance, SMA slope, marubozu, Bollinger squeeze, Vortex (B13),
+  CCI extreme (B13), linear regression slope (B13), Aroon (B13), PPO (B13), TRIX (B13),
+  Elder Ray (B13), selling pressure persistence (B13), EMA death cross (B13),
+  MACD histogram fading (B13), Donchian breakdown (B13), dual momentum alignment (B13),
+  Choppiness Index (B13), price-SMA distance (B13), OBV+Donchian (B13)
+
+BANNED: Stochastic, Bollinger walk, divergence, cascade, 1h, vol-only, SMA>200,
+slow momentum>25 bars, EMA ribbon, wick rejection, 7+ conditions, Williams %R, CMF sole signal.
+-- STRATEGY_GUIDELINES_END --
+
+[NEW_IDEA]
+[TARGET: SOL]
+Thread T01: True Strength Index Bearish (SOL-targeted). Price below SMA200. TSI(25,13) < -10 AND TSI declining: TSI today < TSI 3 bars ago (double-smoothed momentum deeply negative and getting worse). Close below 18-bar low. Volume > 2.0x avg(20). ONLY 3 conditions plus bear gate. TSI uses double exponential smoothing = ultra-smooth signal, filters SOL noise. Novel: never tested. Risk 1.5%, stop 2.0x ATR, trail 2.2x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: SOL]
+Thread T02: Supertrend Bearish Breakdown (SOL-targeted). Price below SMA200. Close below Supertrend(10, 3.0) indicator (price broke below ATR-based trailing support). ADX(14) > 20 (trending market, not chop). Volume > 2.0x avg(20). ONLY 3 conditions plus bear gate. Supertrend is an ATR-based trailing indicator that naturally adapts to SOL volatility. Novel: never tested on bear. Risk 1.5%, stop 2.0x ATR, trail 2.2x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: SOL]
+Thread T03: Connors RSI Oversold Continuation (SOL-targeted). Price below SMA200. Connors RSI (RSI(3) + streak RSI + ROC percentile) < 20 (composite deeply oversold = momentum, streak, and rank all bearish). Close below EMA(50). Volume > 2.0x avg(20). ONLY 3 conditions plus bear gate. Connors RSI is a 3-component composite: short-term RSI + consecutive close streak + percentile rank. Different from regular RSI. Novel. Risk 1.5%, stop 2.0x ATR, trail 2.2x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: SOL]
+Thread T04: DI Spread Bearish (SOL-targeted). Price below SMA200. DI-(14) - DI+(14) > 15 (large directional spread = sellers dominating buyers by 15+ points). Close below 14-bar low. Volume > 2.0x avg(20). ONLY 3 conditions plus bear gate. DI spread measures the GAP between bearish and bullish directional movement. Cross-pollinated from bull DI system (S=1.23). Novel as standalone bear signal. Risk 1.5%, stop 2.0x ATR, trail 2.2x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: SOL]
+Thread T05: Know Sure Thing Bearish (SOL-targeted). Price below SMA200. KST < 0 AND KST < KST signal line (Know Sure Thing = weighted composite of 4 ROC timeframes: 10/15/20/30 bars, smoothed 10/10/10/15, weights 1/2/3/4). Close below EMA(50). Volume > 1.8x avg(20). ONLY 3 conditions plus bear gate. KST captures momentum across FOUR timeframes simultaneously. Weights longer timeframes heavier = trend quality indicator. Novel. Risk 1.5%, stop 2.0x ATR, trail 2.2x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: SOL]
+Thread T06: Detrended Price Oscillator Short (SOL-targeted). Price below SMA200. DPO(20) < 0 AND DPO declining: DPO today < DPO 3 bars ago (Detrended Price Oscillator removes trend, shows pure cycle position -- below zero and declining = in bearish cycle phase). Close below 18-bar low. Volume > 1.8x avg(20). ONLY 3 conditions plus bear gate. DPO detects WHERE in the cycle we are. Novel: time-based cycle indicator, not momentum or structure. Risk 1.5%, stop 2.0x ATR, trail 2.5x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: SOL]
+Thread T07: Chande Momentum Oscillator Short (SOL-targeted). Price below SMA200. CMO(14) < -30 (Chande Momentum Oscillator measures ratio of up-days vs down-days, below -30 = significantly more down momentum than up). Close below EMA(50). Volume > 2.0x avg(20). ONLY 3 conditions plus bear gate. CMO is bounded -100 to +100, measures pure momentum direction balance. Different from RSI because uses raw price changes not smoothed averages. Novel. Risk 1.5%, stop 2.0x ATR, trail 2.2x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: SOL]
+Thread T08: Standard Deviation Break Short (SOL-targeted). Price below SMA200. Close below SMA(20) - 2.0 * StdDev(20) (price broke below 2-sigma band = statistically extreme downside move). ADX(14) > 18 (must be trending, not mean-reverting chop). Volume > 2.0x avg(20). ONLY 3 conditions plus bear gate. Uses standard deviation channel for CONTINUATION (not reversion). When price breaks 2-sigma in a downtrend = momentum intensifying. Different from Bollinger (no squeeze/walk). Risk 1.5%, stop 2.0x ATR, trail 2.5x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: SOL]
+Thread T09: DUAL ENTRY - TSI Bearish OR DI Spread (SOL-targeted). Price below SMA200. Path A: TSI(25,13) < -10 + TSI declining + close < 18-bar low + vol > 2.0x. Path B: DI-(14) - DI+(14) > 15 + close < 14-bar low + vol > 2.0x. Double-smoothed momentum OR directional spread. Two completely different constructions: TSI = smoothed price change ratio, DI = directional movement index. Different timing = maximum total trades. Risk 1.5%, stop 2.0x ATR, trail 2.2x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: BTC]
+Thread T10: Parabolic SAR Bearish (BTC-targeted). Price below SMA200. Parabolic SAR(0.02, 0.2) is ABOVE price (SAR flipped bearish = trend reversed to downside). Close below EMA(50). Volume > 1.8x avg(20). ONLY 3 conditions plus bear gate. Parabolic SAR is a self-adjusting trailing indicator that ACCELERATES. When SAR flips above price = confirmed downtrend. Ultra-classic trend follower, novel for bear pipeline. BTC needs patience-based signals. Risk 1.5%, stop 2.0x ATR, trail 2.0x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: BTC]
+Thread T11: Mass Index Reversal Short (BTC-targeted). Price below SMA200. Mass Index(25) > 26.5 THEN dropped below 26.5 (reversal bulge detected = range expanded then contracted, classic reversal signal). Close below EMA(21). Volume > 1.8x avg(20). ONLY 3 conditions plus bear gate. Mass Index detects trend reversals via HIGH-LOW range expansion/contraction. Novel: measures range dynamics, not price or momentum. Perfect for BTC's slower structural moves. Risk 1.5%, stop 2.0x ATR, trail 2.0x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: BTC]
+Thread T12: Coppock Curve Bearish (BTC-targeted). Price below SMA200. Coppock Curve (WMA(10) of ROC(14) + ROC(11)) < 0 AND declining: Coppock today < Coppock 3 bars ago (long-term momentum composite is negative and worsening). Close below 14-bar low. Volume > 1.8x avg(20). ONLY 3 conditions plus bear gate. Coppock was designed as a LONG-TERM momentum oscillator. Captures multi-period ROC = trend quality. Novel for bear. BTC needs long-horizon signals. Risk 1.5%, stop 2.0x ATR, trail 2.0x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: BTC]
+Thread T13: TSI Bearish for BTC (BTC-targeted). Price below SMA200. TSI(25,13) < -10 AND TSI < TSI signal line(7) (double-smoothed momentum below zero AND below its own signal = dual bearish confirmation). Close below EMA(50). Volume > 1.8x avg(20). ONLY 3 conditions plus bear gate. TSI with signal line crossover = MACD-like but double-smoothed for BTC's slower moves. Different threshold tuning than SOL version. Risk 1.5%, stop 2.0x ATR, trail 2.0x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: BTC]
+Thread T14: DPO Cycle Short for BTC (BTC-targeted). Price below SMA200. DPO(21) < 0 AND DPO is at its lowest in 10 bars (Detrended Price Oscillator at cycle trough = maximum bearish cycle phase). Close below 18-bar low. Volume > 1.8x avg(20). ONLY 3 conditions plus bear gate. DPO removes trend to isolate cycles. BTC has strong cyclical behavior on 4h. At DPO trough = cycle says more downside coming. Novel. Risk 1.5%, stop 2.0x ATR, trail 2.0x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: BTC]
+Thread T15: Supertrend Bearish for BTC (BTC-targeted). Price below SMA200. Close below Supertrend(10, 3.0) (ATR-based trailing support broken). EMA(8) < EMA(21) (short-term trend confirmed bearish). Volume > 1.8x avg(20). ONLY 3 conditions plus bear gate. Supertrend adapts to BTC volatility via ATR multiplier. Combined with EMA alignment = dual trend confirmation. BTC needs multiple confirmations for confidence. Risk 1.5%, stop 2.0x ATR, trail 2.0x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: BTC]
+Thread T16: CMO Divergence-Free Short (BTC-targeted). Price below SMA200. CMO(14) < -25 (Chande Momentum Oscillator = more down bars than up bars over 14 periods, below -25 = strong bear dominance). Close below 14-bar low (structural confirmation). Volume > 1.8x avg(20). ONLY 3 conditions plus bear gate. CMO measures the RAW RATIO of up vs down price changes. NOT smoothed like RSI. More responsive to regime shifts. Tuned with -25 for BTC (wider than SOL's -30). Novel. Risk 1.5%, stop 2.0x ATR, trail 2.0x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: BTC]
+Thread T17: DUAL ENTRY - Parabolic SAR OR Coppock (BTC-targeted). Price below SMA200. Path A: Parabolic SAR(0.02, 0.2) above price + close < EMA(50) + vol > 1.8x avg(20). Path B: Coppock Curve < 0 declining + close < 14-bar low + vol > 1.8x avg(20). Trend-following OR long-term momentum. Path A = trailing indicator flip. Path B = multi-period ROC composite. Completely different constructions and timing. More total trades = more return on BTC. Risk 1.5%, stop 2.0x ATR, trail 2.0x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.
+
+[NEW_IDEA]
+[TARGET: BTC]
+Thread T18: DUAL ENTRY - TSI Bearish OR CMO Short (BTC-targeted). Price below SMA200. Path A: TSI(25,13) < -10 + TSI < signal(7) + close < EMA(50) + vol > 1.8x avg(20). Path B: CMO(14) < -25 + close < 14-bar low + vol > 1.8x avg(20). Double-smoothed momentum OR raw momentum ratio. TSI is slow and smooth. CMO is fast and raw. Different response times = different market phases captured. Maximum BTC coverage. Risk 1.5%, stop 2.0x ATR, trail 2.0x ATR. Break-even at 1R. MAX_UNITS=1. MUST have self.units = 0 in init, self.units += 1 on entry, self.units = 0 on exit.

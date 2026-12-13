@@ -1,0 +1,22 @@
+[Unit]
+Description=DevAntsa Lab Trading Loop -- Account #2
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/trading
+Environment="BYBIT_API_KEY=<REDACTED-set-in-deployed-service-only>"
+Environment="BYBIT_API_SECRET=<REDACTED-set-in-deployed-service-only>"
+Environment="ACCOUNT_INDEX=1"
+Environment="STATE_FILE=/root/trading/DevAntsa_Lab/live_trading/data/state_acct2.json"
+Environment="TRADE_LOG_FILE=/root/trading/DevAntsa_Lab/live_trading/data/trades_acct2.csv"
+ExecStart=/root/miniconda3/envs/tflow/bin/python -m DevAntsa_Lab.live_trading.engine.main_loop
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

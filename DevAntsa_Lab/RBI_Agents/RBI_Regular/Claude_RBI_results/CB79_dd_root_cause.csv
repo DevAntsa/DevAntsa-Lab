@@ -1,0 +1,6 @@
+rank,peak_date,trough_date,dd_pct,dd_dollars,duration_days,fng_at_peak,btc_trend_at_peak,n_trades,win_rate_pct,pnl_in_window,worst_strategy,worst_strategy_pnl
+1,2025-12-07,2026-01-30,-11.78,203850.0,53,20.0,bear,33,36.4,-173723.0,ExitMicroTune,-63059.0
+2,2021-03-30,2021-07-13,-10.6,23184.0,104,72.0,bear,54,50.0,-6203.0,BCDExitTune,-3495.0
+3,2023-07-20,2023-08-15,-10.12,53256.0,26,56.0,bull,11,9.1,-45577.0,ExitMicroTune,-17469.0
+4,2024-06-06,2024-06-24,-9.86,80855.0,17,78.0,bull,12,41.7,-38665.0,PanicSweepOpt,-26876.0
+5,2025-01-19,2025-02-17,-9.52,114017.0,29,77.0,bull,18,33.3,-88156.0,PanicSweepOpt,-37990.0

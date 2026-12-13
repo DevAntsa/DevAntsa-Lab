@@ -1,0 +1,130 @@
+-- ARCHETYPE_ENGINE_START --
+When generating strategies, rotate across these archetype classes.
+Never generate more than 2 consecutive ideas from the same archetype.
+Prioritize diversity and uncorrelated logic between ideas.
+
+1. Trend Continuation Engines
+2. Breakout / Volatility Expansion
+3. Volatility Compression -> Expansion
+4. Momentum Acceleration / Stacking
+5. Regime Switching Models
+6. Candlestick Structure / Price Action
+-- ARCHETYPE_ENGINE_END --
+
+-- STRATEGY_GUIDELINES_START --
+BATCH 17 - SOL ALPHA HUNTER: Find SOL-4h strategies. SOL is underrepresented (1/9 in portfolio).
+
+MISSION: Sharpe above 0.8 on SOL-4h. DD under -8%. Return above 20%.
+APPROACH: SOL-optimized entries. SOL moves FASTER than BTC -- shorter periods, volume mandatory.
+Sweep optimization will fix Sharpe later. Focus on HIGH RETURN and NOVEL signals.
+
+SOL-SPECIFIC LEARNINGS (from B16 SteepeningSlopeBreakout SOL S=1.48):
+- Shorter indicator periods work better on SOL (slope_period=3 beat 5)
+- Volume 2.0x = ultra-selective = #1 DD fixer on SOL
+- 0.5% risk = sweet spot for SOL (vs 0.7% on BTC)
+- SOL trends HARDER and FASTER than BTC -- aggressive entries win
+- SOL B&H = +2600% so strategies MUST self-gate (not just ride bull)
+
+PORTFOLIO v8 SIGNAL FAMILIES (8 families - DO NOT DUPLICATE ENTRY LOGIC):
+1. DI spread + Donchian(20) -- B14 DIBreakoutPyramid (BTC S=1.23)
+2. ADX crossover above 25 + EMA(21) -- T09 DirectionalIgnition (BTC S=1.23)
+3. ROC(8) + ROC(17) alignment + EMA stack -- T10 DualROCAlignment (BTC-1h S=1.21)
+4. ATR(9)/ATR(40) expansion ratio + Donchian(20) -- T07 ATRExpansionBreakout (BTC S=1.22)
+5. Dual Donchian (12-bar + 20-bar) + EMA(14) -- B15 DualDonchianBreakout (BTC S=1.14)
+6. Close/SMA(50) ratio at 10-bar high -- B15 RelativeBreakout (BTC S=1.00)
+7. EMA(21) slope steepening > 2x avg + vol 2.0x -- B16 SteepeningSlopeBreakout (SOL S=1.48)
+8. OBV 12-bar max + price near 30-bar high -- B16 VolumePrecursor (BTC S=1.03)
+Also in portfolio: Support flip retest (B16 StructuralReclaim BTC S=1.15) - shares structural class with #5.
+
+VARIATIONS of existing families with a DIFFERENT core signal are ENCOURAGED.
+Example: Using volume as a FILTER is fine. Using OBV-at-N-bar-max as PRIMARY signal is not (that's #8).
+
+ANTI-PATTERNS (DO NOT USE - PROVEN FAILURES):
+- Bollinger bandwidth squeeze (unreliable on 4h)
+- Donchian period > 25 bars (zero trades)
+- EMA slope alone without breakout (churning, 324+ trades)
+- DI crossover alone (signal starvation, 10 trades)
+- Keltner multiplier = 2.0x on 4h (churning: 338 trades, DD=-16.5%)
+- ATR ratio > 1.35x (signal starvation: 12-34 trades)
+- Stochastic, Bollinger walk, divergence patterns (all fail on crypto)
+- Closing strength as PRIMARY filter (S=0.33)
+- MACD histogram exit (too sensitive: 231 trades, low Sharpe)
+- Break-even at 1R on bull strategies (cuts winners too early)
+- ATR compression ignition with strict thresholds (zero trades on 4h)
+- breakdown_window parameter changes (fragile, kills SOL)
+
+4H SOL PARAMETER SWEET SPOTS:
+- Risk per unit: 0.5% (proven optimal on SOL via B16 sweep)
+- Initial stop: 2.5x ATR
+- Volume filter: 1.5-2.0x rolling 20-bar average (MANDATORY on SOL)
+- Short periods: 3-10 bars for momentum signals (SOL moves fast)
+- Medium periods: 14-20 bars for structure
+- SMA trend: 200 (non-negotiable)
+- Trade count target: 100-250 (SOL trades more frequently than BTC)
+
+QUALIFICATION TARGETS:
+- Return > 20% on SOL-4h (40%+ ideal)
+- Sharpe > 0.8 (sweep will improve later)
+- Max DD > -8%
+- Trades: 100-250 on SOL-4h
+
+DATA: 4h candles ONLY (BTC/ETH/SOL, ~5 years from Jan 2021).
+LONG ONLY. PYRAMID MANDATORY (MAX_UNITS=2). 0.5% risk per unit. 2.5x ATR stop.
+Adaptive trail: 3.0x/2.5x/2.0x ATR at 0R/1.5R/3.0R. Max hold: 150 bars.
+Keep ideas SIMPLE (1-2 sentences entry + ADD condition + exit).
+-- STRATEGY_GUIDELINES_END --
+
+[NEW_IDEA]
+Thread T01: Chaikin Money Flow surge. Calculate CMF(20) as sum((2*close-high-low)/(high-low)*volume)/sum(volume) over 20 bars. Entry when CMF(20) exceeds 0.15 AND CMF is at its 10-bar highest value AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND CMF still above 0.10. EXIT: CMF drops below -0.05 OR close below 20-bar lowest low. Strong buying pressure with volume confirmation.
+
+[NEW_IDEA]
+Thread T02: Aroon trend breakout. Calculate Aroon Up = 100*(14 - bars since 14-bar highest high)/14 and Aroon Down = 100*(14 - bars since 14-bar lowest low)/14. Entry when Aroon Up above 85 AND Aroon Down below 25 AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND Aroon Up stays above 70. EXIT: Aroon Down crosses above 70 OR close below 14-bar lowest low. Recent high dominance = trend starting.
+
+[NEW_IDEA]
+Thread T03: CCI overbought continuation. CCI(14) = (close - SMA14) / (0.015 * mean_deviation_14). Entry when CCI(14) exceeds 100 AND CCI is at its 10-bar highest value AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND CCI stays above 80. EXIT: CCI drops below 0 OR close below 20-bar lowest low. In strong trends, CCI above 100 = continuation signal, not reversal.
+
+[NEW_IDEA]
+Thread T04: Hull MA momentum crossover. Hull(9) = WMA(2*WMA(close,5) - WMA(close,9), 3) and Hull(21) = WMA(2*WMA(close,11) - WMA(close,21), 5). Entry when Hull(9) crosses above Hull(21) AND Hull(9) slope positive for 2 bars AND close above SMA200. ADD unit 2 when profitable AND Hull(9) still above Hull(21) AND close above Hull(9). EXIT: Hull(9) crosses below Hull(21) OR close below Hull(21). Fast Hull catches SOL trends with minimal lag.
+
+[NEW_IDEA]
+Thread T05: Vortex indicator spread. VI+(14) = sum(abs(high-low[1]),14)/sum(TR,14) and VI-(14) = sum(abs(low-high[1]),14)/sum(TR,14). Entry when VI+(14) minus VI-(14) exceeds 0.15 AND this spread is at its 10-bar highest AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND VI+ still above VI-. EXIT: VI- crosses above VI+ OR close below 14-bar lowest low. Wide vortex spread = strong directional momentum.
+
+[NEW_IDEA]
+Thread T06: Elder Ray bull power expansion. Bull power = high minus EMA(13). Entry when bull power exceeds its 10-bar highest value AND bull power positive for 5 consecutive bars AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND bull power still positive and above EMA(13) of bull power. EXIT: bull power negative for 2 bars OR close below EMA(21). Expanding bull power = buyers pushing highs above mean.
+
+[NEW_IDEA]
+Thread T07: Kaufman efficiency ratio breakout. ER(10) = abs(close - close[10]) / sum(abs(close[i]-close[i-1]) for i=1..10). Entry when ER(10) exceeds 0.55 AND close above 15-bar highest high AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND ER still above 0.45. EXIT: ER drops below 0.25 OR close below 15-bar lowest low. High efficiency = clean directional trend, not chop.
+
+[NEW_IDEA]
+Thread T08: TRIX momentum confirmation. TRIX(12) = 100*(triple_EMA_12 - triple_EMA_12[1])/triple_EMA_12[1] where triple_EMA = EMA(EMA(EMA(close,12),12),12). Entry when TRIX(12) crosses above zero AND TRIX is rising (TRIX > TRIX[1]) AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND TRIX still positive and rising. EXIT: TRIX crosses below zero OR close below 20-bar lowest low. Triple-smoothed momentum eliminates noise, zero-cross = confirmed trend.
+
+[NEW_IDEA]
+Thread T09: Linear regression slope breakout. Calculate 14-bar linear regression slope of close. Entry when slope exceeds its 20-bar rolling average by 2.0x AND slope is positive AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND slope still above 1.5x average. EXIT: slope drops below its rolling average OR slope turns negative. Accelerating regression slope = strengthening trend.
+
+[NEW_IDEA]
+Thread T10: Consecutive higher lows with volume. Track low[i] > low[i-1] for consecutive bars. Entry when 4 consecutive higher lows AND close above EMA(21) AND close above SMA200 AND volume above 1.5x average on current bar. ADD unit 2 when profitable AND 5th higher low confirmed. EXIT: 2 consecutive lower lows OR close below EMA(21). Structural demand building = buyers defending increasingly higher levels.
+
+[NEW_IDEA]
+Thread T11: Narrow range expansion. NR3 = current bar range (high-low) is the SMALLEST of the last 3 bars. Entry when the NEXT bar after NR3 closes above the NR3 bar high AND range of breakout bar exceeds 1.5x ATR(14) AND close above SMA200 AND volume above 2.0x average. ADD unit 2 when profitable AND close above breakout bar high. EXIT: close below NR3 bar low OR close below EMA(21). Compression then expansion with volume = institutional breakout.
+
+[NEW_IDEA]
+Thread T12: Volume persistence cluster. Volume above 1.5x its 20-bar average for 3 of the last 5 bars AND close above EMA(14) on each high-volume bar AND close above SMA200 AND close above 15-bar highest high. ADD unit 2 when profitable AND another high-volume bar (>1.5x avg) confirms. EXIT: volume below average for 4 consecutive bars OR close below 15-bar lowest low. Sustained institutional participation = strong trend support.
+
+[NEW_IDEA]
+Thread T13: Bar strength sequence. Bar strength = (close - low) / (high - low). Entry when bar strength exceeds 0.70 for 3 consecutive bars AND close above 14-bar highest high AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND next bar also has strength above 0.65. EXIT: bar strength below 0.30 for 2 bars OR close below 14-bar lowest low. Consistent closes near bar highs = one-sided buying pressure.
+
+[NEW_IDEA]
+Thread T14: Dual EMA slope divergence. EMA(8) 3-bar change is positive AND EMA(34) 3-bar change is positive AND EMA(8) change exceeds EMA(34) change by 2x (fast accelerating away from slow) AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND fast slope still exceeds slow slope. EXIT: EMA(8) 3-bar change turns negative OR close below EMA(34). Fast-slow divergence = trend gaining strength not just drifting.
+
+[NEW_IDEA]
+Thread T15: Price-SMA distance acceleration. Distance = (close - SMA(50)) / SMA(50). Entry when distance exceeds 0.03 (3% above SMA50) AND distance exceeds its own 5-bar high (accelerating away) AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND distance exceeds 0.05 (5%+). EXIT: distance drops below 0.01 (1%) OR close below SMA(50). Price pulling away from mean = strong institutional demand.
+
+[NEW_IDEA]
+Thread T16: Mean absolute deviation expansion. MAD(14) = mean(abs(close - SMA(14))) over 14 bars. Entry when MAD(14) exceeds its 20-bar rolling average by 1.5x AND close above SMA(14) (expanding upward not downward) AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND MAD still above average. EXIT: MAD drops below its rolling average AND close below SMA(14) OR close below 20-bar lowest low. Expanding deviation above mean = breakout confirmed.
+
+[NEW_IDEA]
+Thread T17: Momentum rank breakout. ROC(5) percentile rank over 50 bars exceeds 90 (top 10% momentum) AND close above 20-bar highest high AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND ROC(5) rank still above 75. EXIT: ROC(5) rank drops below 30 OR close below 20-bar lowest low. Extreme momentum rank = current move is in the top tier of recent history.
+
+[NEW_IDEA]
+Thread T18: Volume-weighted close position. VWCP(10) = sum((close-low)/(high-low)*volume, 10) / sum(volume, 10). Entry when VWCP(10) exceeds 0.70 (volume-weighted closes near highs) AND close above 14-bar highest high AND close above SMA200 AND volume above 1.5x average. ADD unit 2 when profitable AND VWCP still above 0.60. EXIT: VWCP drops below 0.35 OR close below 14-bar lowest low. Volume concentrating at bar highs = institutional accumulation at highs.
+

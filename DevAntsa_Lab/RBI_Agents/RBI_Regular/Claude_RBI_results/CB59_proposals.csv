@@ -1,0 +1,7 @@
+strategy,bucket,action,why,mult
+FundingMomentumLong,ExtremeFear,INSUFFICIENT_DATA,only 6 trades,
+PanicSweepOpt,Greed,CALENDAR_ARTIFACT,only 1/3 yrs negative — REJECT (CB58 lesson),
+BCDExitTune,Greed,SCALE_0.7,"avg $-510 on 28 trades, 3/4 yrs negative",0.7
+CrossAssetBTCSignal,ExtremeGreed,SCALE_0.7,"avg $-1398 on 8 trades, 3/3 yrs negative",0.7
+DonchianModern,ExtremeGreed,SCALE_0.5,"avg $-1964 on 14 trades, 3/4 yrs negative",0.5
+EhlersInstantTrend,ExtremeGreed,CALENDAR_ARTIFACT,only 1/3 yrs negative — REJECT (CB58 lesson),

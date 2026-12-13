@@ -1,0 +1,10 @@
+strategy,all_n,spread_avg_pnl,worst_bucket,worst_avg,worst_wr,worst_n,best_bucket,best_avg,best_wr,best_n
+EMABounce,42,7855.0,Neutral,1476.0,50.0,6,Fear,9331.0,57.1,7
+FundingMomentumLong,67,6506.0,ExtremeFear,-2428.0,83.3,6,Neutral,4079.0,63.2,19
+PanicSweepOpt,76,6181.0,Greed,-753.0,54.5,11,Fear,5428.0,59.1,22
+BCDExitTune,224,5136.0,Greed,-510.0,42.9,28,ExtremeGreed,4626.0,81.8,11
+CrossAssetBTCSignal,79,4767.0,ExtremeGreed,-1398.0,37.5,8,Fear,3368.0,58.3,12
+DonchianModern,100,4337.0,ExtremeGreed,-1964.0,21.4,14,Neutral,2373.0,50.0,18
+VolumeWeightedTSMOM,68,4337.0,ExtremeGreed,28.0,53.8,13,Neutral,4365.0,61.5,13
+EhlersInstantTrend,112,2595.0,ExtremeGreed,-1060.0,45.8,24,Greed,1535.0,45.6,57
+ExitMicroTune,226,1645.0,Fear,458.0,60.0,70,Neutral,2103.0,67.5,40

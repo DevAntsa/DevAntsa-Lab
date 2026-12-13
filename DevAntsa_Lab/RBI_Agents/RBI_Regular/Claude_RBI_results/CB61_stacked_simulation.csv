@@ -1,0 +1,5 @@
+scenario,total_pnl,pnl_lift_$,pnl_lift_%,sharpe,sharpe_delta,approx_dd,dd_lift_pp_of_capital
+baseline_v12,1731581.0,0.0,0.0,2.3947,0.0,176782.0,0.0
+CB60_only_thu_ny_1.3x,1840257.0,108676.0,6.28,2.478,0.0833,184448.0,3.833
+CB61_only_1_cells_1.3x,1737135.0,5555.0,0.32,2.4018,0.0071,176782.0,0.0
+STACKED_CB60_x_CB61_1,1847478.0,115897.0,6.69,2.4867,0.092,184448.0,3.833

@@ -1,0 +1,127 @@
+-- ARCHETYPE_ENGINE_START --
+When generating strategies, rotate across these archetype classes.
+Never generate more than 2 consecutive ideas from the same archetype.
+Prioritize diversity and uncorrelated logic between ideas.
+
+1. Liquidity Sweep Reversal
+2. Fair Value Gap (FVG) Fill
+3. Order Block Retest
+4. Market Structure Shift (MSS)
+5. Support/Resistance Reclaim (Fakeout)
+6. SMC Confluence (multiple concepts combined)
+-- ARCHETYPE_ENGINE_END --
+
+-- STRATEGY_GUIDELINES_START --
+SIDEWAYS MARKET / SMART MONEY CONCEPT (SMC) STRATEGIES
+
+GOAL: Use institutional price action patterns to find high-probability
+long entries ONLY during SIDEWAYS/RANGING markets. These strategies
+detect WHERE institutions acted (liquidity grabs, imbalances, structure shifts)
+in RANGING conditions - NOT during strong bull trends or bear crashes.
+
+MANDATORY DUAL GATE (both required for every entry):
+1. BEAR FLOOR: Close > SMA(200). Prevents longs during crashes.
+2. BULL CEILING: ADX(14) < 30. Prevents longs during strong trends.
+Together these isolate sideways market conditions.
+
+ADX CALCULATION (include in every strategy):
+```python
+def calc_adx(high, low, close, period=14):
+    h = pd.Series(high); l = pd.Series(low); c = pd.Series(close)
+    tr = pd.concat([h-l, abs(h-c.shift(1)), abs(l-c.shift(1))], axis=1).max(axis=1)
+    plus_dm = ((h - h.shift(1)).clip(lower=0)).where((h - h.shift(1)) > (l.shift(1) - l), 0)
+    minus_dm = ((l.shift(1) - l).clip(lower=0)).where((l.shift(1) - l) > (h - h.shift(1)), 0)
+    atr = tr.rolling(period).mean()
+    plus_di = 100 * (plus_dm.rolling(period).mean() / atr)
+    minus_di = 100 * (minus_dm.rolling(period).mean() / atr)
+    dx = 100 * abs(plus_di - minus_di) / (plus_di + minus_di)
+    return dx.rolling(period).mean()
+self.adx = self.I(calc_adx, self.data.High, self.data.Low, self.data.Close)
+```
+
+CORE SMC CONCEPTS (all codeable with OHLCV):
+- LIQUIDITY SWEEP: price wicks below recent swing low (stop hunt), closes back above
+- FAIR VALUE GAP (FVG): 3-candle imbalance gap that price returns to fill
+- ORDER BLOCK: last bearish candle before a significant rally = buy zone on retest
+- MARKET STRUCTURE SHIFT (MSS): break above last lower high = trend reversal
+- SUPPORT RECLAIM: price breaks below key level then reclaims it (fakeout reversal)
+
+PROP FIRM CONTEXT (Crypto Fund Trader):
+- Max total DD: 5-6%, target profit: 8-10%
+- High Sharpe (>1.0) and tight DD prioritized over high returns
+- TARGET_RETURN = 15% (realistic, prevents optimizer from destroying strategies)
+
+DATA: 1h candles ONLY (BTC/ETH/SOL, ~5 years from Jan 2021).
+
+MINIMUM 4 ENTRY CONDITIONS: Close > SMA(200) + ADX(14) < 30 + SMC signal + volume/confirmation.
+Keep ideas SIMPLE - 1-2 sentences describing the SMC pattern.
+
+ARCHITECTURE: PYRAMID + ADAPTIVE TRAIL (all strategies)
+- PYRAMIDING: Up to 3 units (MAX_UNITS=3), 1% risk PER UNIT
+- ADAPTIVE TRAILING STOP: tightens as profit grows (3.0x/2.5x/2.0x ATR)
+- Max hold 200 bars, LONG ONLY
+
+TRADE FREQUENCY: 50-300 trades on 1h over 5 years.
+>400 trades = auto-rejected. <30 trades = too strict, loosen detection.
+
+IMPORTANT: SMC patterns work on raw OHLCV data. No special data feeds needed.
+Use rolling min/max for swing highs/lows, candle comparisons for FVGs,
+and simple pattern detection for order blocks.
+
+BATCH 3 WINNER: T13 ConfluentOrderBlock (OB + EMA50 + bullish candle) was
+positive on ALL 3 assets. Confluence of multiple SMC signals is the winning approach.
+-- STRATEGY_GUIDELINES_END --
+
+[NEW_IDEA]
+Thread T01: Order block at EMA50 with ADX ranging. Price returns to a bullish order block zone (last red candle before a rally) near EMA(50). ADX(14) < 30 confirms ranging market. Bullish candle confirms bounce. Volume above 1.3x average. Close > SMA200.
+
+[NEW_IDEA]
+Thread T02: Order block + FVG confluence in range. Price is at an order block zone AND a bullish FVG zone simultaneously. ADX(14) < 30 confirms sideways. Volume above 1.5x average. Close > SMA200.
+
+[NEW_IDEA]
+Thread T03: Liquidity sweep in range. Price wicks below 20-bar rolling low then closes back above. ADX(14) < 30 ensures this is a range sweep not a trending breakdown. Volume above 1.5x average. Close > SMA200.
+
+[NEW_IDEA]
+Thread T04: FVG fill during sideways. Bullish FVG formed in last 10 bars (candle[-4] high < candle[-2] low). Price returns to fill with bullish close. ADX(14) < 30 confirms range. Volume above 1.3x average. Close > SMA200.
+
+[NEW_IDEA]
+Thread T05: EMA21 fakeout reclaim in range. Price dips below EMA(21) then closes back above with a green candle. ADX(14) < 30 confirms no strong trend. Volume above 1.5x average. Close > SMA200.
+
+[NEW_IDEA]
+Thread T06: MSS after pullback in range. Price was declining (close[-5] > close[-3]), then breaks above 10-bar rolling high. ADX(14) < 30 confirms ranging market. Volume above 1.5x. Close > SMA200.
+
+[NEW_IDEA]
+Thread T07: Liquidity sweep below Bollinger band in range. Price wicks below lower Bollinger band (20, 2.0) then closes back inside. ADX(14) < 30 confirms sideways. Band touch + reclaim = institutional bounce. Volume confirms. Close > SMA200.
+
+[NEW_IDEA]
+Thread T08: Double sweep reversal in range. Price sweeps below BOTH 10-bar and 20-bar rolling lows on same candle, then closes above both. ADX(14) < 30 confirms ranging environment. Volume above 2x average. Close > SMA200.
+
+[NEW_IDEA]
+Thread T09: Order block retest with RSI dip in range. Price returns to order block zone AND RSI(14) < 40 (mildly oversold). ADX(14) < 30 confirms sideways. Bullish candle confirms. Volume above 1.3x. Close > SMA200.
+
+[NEW_IDEA]
+Thread T10: FVG fill with momentum turn in range. Bullish FVG formed recently. Price fills back into gap AND ROC(5) turns positive from negative. ADX(14) < 30 confirms ranging. Close > SMA200.
+
+[NEW_IDEA]
+Thread T11: SMA50 reclaim fakeout in range. Price dips below SMA(50), holds above SMA(200), then closes back above SMA(50). ADX(14) < 30 confirms sideways. Volume above 1.5x. Close > SMA200.
+
+[NEW_IDEA]
+Thread T12: Wick rejection at swing low in range. Candle has lower wick > 2x body size, tested near 20-bar low. ADX(14) < 30 confirms ranging. Rejection candle = institutional defense. Volume above 1.3x. Close > SMA200.
+
+[NEW_IDEA]
+Thread T13: Sweep with engulfing in range. Price sweeps below 15-bar low, then current candle engulfs previous candle (open < prev low, close > prev high). ADX(14) < 30 confirms sideways. Volume confirms. Close > SMA200.
+
+[NEW_IDEA]
+Thread T14: MSS after 3 red candles in range. Three consecutive bearish candles, then price breaks above the high of the first red candle. ADX(14) < 30 confirms ranging market. Volume above 1.5x. Close > SMA200.
+
+[NEW_IDEA]
+Thread T15: Order block + wick rejection confluence. Price at order block zone AND current candle shows lower wick > 1.5x body (rejection). ADX(14) < 30 confirms sideways. Bullish close. Volume above 1.3x. Close > SMA200.
+
+[NEW_IDEA]
+Thread T16: Sweep and ATR expansion in range. Price sweeps below 20-bar low, closes back above, AND bar range > 1.5x ATR (expansion candle). ADX(14) < 30 confirms sideways market. Volume confirms. Close > SMA200.
+
+[NEW_IDEA]
+Thread T17: FVG + EMA bounce confluence in range. Bullish FVG zone coincides with EMA(21) or EMA(50) support level. Price fills gap and bounces off EMA. ADX(14) < 30 confirms ranging. Bullish candle. Volume above 1.3x. Close > SMA200.
+
+[NEW_IDEA]
+Thread T18: Sweep with immediate reclaim in range. Price makes new 20-bar low intrabar but closes in top 25% of bar range. ADX(14) < 30 confirms sideways - this is a range fakeout not a breakdown. Volume confirms. Close > SMA200.

@@ -1,0 +1,28 @@
+{
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "exchanges": [
+    "binance",
+    "bybit",
+    "okx"
+  ],
+  "data_dir": "data",
+  "log_dir": "logs",
+  "compression": {
+    "enabled": true,
+    "compress_after_days": 1
+  },
+  "validation": {
+    "gap_alert_seconds": 600,
+    "min_price_usd": 0.001,
+    "max_price_usd": 1000000
+  },
+  "reconnect": {
+    "initial_delay_seconds": 1,
+    "max_delay_seconds": 60,
+    "backoff_multiplier": 2
+  }
+}

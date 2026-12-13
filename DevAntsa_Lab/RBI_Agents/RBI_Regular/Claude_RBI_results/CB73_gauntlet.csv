@@ -1,0 +1,5 @@
+treatment,mult,r1_pass,r1_conc_pct,r2_pass,r2_yrs_pos,r2_max_share_pct,r3_pass,r3_sharpe_lift,r3_return_lift_$,r3_return_lift_pct,r3_dd_lift_pp,all_3_pass
+BOOST_1.3x,1.3,True,2.2,True,5,48.8,False,-0.0303,44622.0,2.566,7.156,False
+NEUTRAL,1.0,True,2.2,False,0,999.9,True,0.0,0.0,0.0,0.0,False
+CUT_0.7x,0.7,True,2.2,False,0,48.8,False,0.0095,-44622.0,-2.566,-0.097,False
+BLOCK,0.0,True,2.2,False,0,48.8,False,-0.0708,-148740.0,-8.552,-0.097,False

@@ -1,0 +1,10 @@
+strategy,n,total_pnl,avg_pnl,wr,median_pnl,pnl_share_%
+PanicSweepOpt,7,162710.2,23244.3,100.0,29198.0,44.9
+BCDExitTune,23,76191.4,3312.7,91.3,2130.6,21.0
+ExitMicroTune,18,63466.0,3525.9,72.2,2809.5,17.5
+EhlersInstantTrend,3,37060.0,12353.4,66.7,17786.8,10.2
+DonchianModern,11,21681.4,1971.0,54.5,1066.5,6.0
+EMABounce,2,7507.2,3753.6,50.0,3753.6,2.1
+FundingMomentumLong,6,4211.4,701.9,66.7,316.8,1.2
+VolumeWeightedTSMOM,6,-2625.3,-437.6,50.0,102.2,-0.7
+CrossAssetBTCSignal,4,-7948.7,-1987.2,25.0,-917.3,-2.2
